@@ -21,11 +21,13 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/kea"
 	"github.com/browningluke/opnsense-go/pkg/mdnsrepeater"
 	"github.com/browningluke/opnsense-go/pkg/monit"
+	"github.com/browningluke/opnsense-go/pkg/netbird"
 	"github.com/browningluke/opnsense-go/pkg/openvpn"
 	"github.com/browningluke/opnsense-go/pkg/quagga"
 	"github.com/browningluke/opnsense-go/pkg/routes"
 	"github.com/browningluke/opnsense-go/pkg/routing"
 	"github.com/browningluke/opnsense-go/pkg/syslog"
+	"github.com/browningluke/opnsense-go/pkg/tailscale"
 	"github.com/browningluke/opnsense-go/pkg/trafficshaper"
 	"github.com/browningluke/opnsense-go/pkg/trust"
 	"github.com/browningluke/opnsense-go/pkg/unbound"
@@ -37,6 +39,8 @@ type Client interface {
 	Auth() *auth.Controller
 	Bind() *bind.Controller
 	Caddy() *caddy.Controller
+	Netbird() *netbird.Controller
+	Tailscale() *tailscale.Controller
 	Captiveportal() *captiveportal.Controller
 	Core() *core.Controller
 	Cron() *cron.Controller
@@ -81,6 +85,14 @@ func (c *client) Bind() *bind.Controller {
 
 func (c *client) Caddy() *caddy.Controller {
 	return &caddy.Controller{Api: c.a}
+}
+
+func (c *client) Netbird() *netbird.Controller {
+	return &netbird.Controller{Api: c.a}
+}
+
+func (c *client) Tailscale() *tailscale.Controller {
+	return &tailscale.Controller{Api: c.a}
 }
 
 func (c *client) Captiveportal() *captiveportal.Controller {

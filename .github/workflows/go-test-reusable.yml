@@ -59,9 +59,9 @@ jobs:
               "ipsec":    ["ipsec"],
               "firewall": ["firewall"],
               "other":    ["api", "auth", "bind", "caddy", "captiveportal", "core", "cron", "dhcrelay", "diagnostics",
-                           "dyndns", "haproxy", "interfaces", "kea", "mdnsrepeater", "monit", "openvpn",
-                           "quagga", "routes", "routing", "syslog", "trafficshaper", "trust", "unbound",
-                           "wireguard"],
+                           "dyndns", "haproxy", "interfaces", "kea", "mdnsrepeater", "monit", "netbird",
+                           "openvpn", "quagga", "routes", "routing", "syslog", "tailscale", "trafficshaper",
+                           "trust", "unbound", "wireguard"],
           }
           # pkg/ directories that are infrastructure/generated — excluded from
           # the must-be-assigned check because they are not OPNsense services.

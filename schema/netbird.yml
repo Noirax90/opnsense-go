@@ -1,0 +1,151 @@
+---
+# os-netbird plugin (models OPNsense/Netbird/{Settings,Authentication}),
+# /api/netbird/*. Both are singletons; Settings is nested in sections.
+name: netbird
+reconfigureEndpoint: "/netbird/service/reconfigure"
+rpc:
+  - name: Settings
+    filename: settings
+    rpc_calls:
+      - name: Get
+        endpoint: /netbird/settings/get
+        method: GET
+        result_type: SettingsWrapper
+      - name: Set
+        endpoint: /netbird/settings/set
+        method: POST
+        params:
+          - name: settings
+            optional: false
+            bodyParameter: false
+            customType: Settings
+        result_type: api.ActionResult
+    customTypes:
+      SettingsWrapper:
+      - name: Settings
+        type: Settings
+        key: settings
+
+      Settings:
+      - name: General
+        type: SettingsGeneral
+        key: general
+      - name: Firewall
+        type: SettingsFirewall
+        key: firewall
+      - name: SSH
+        type: SettingsSSH
+        key: ssh
+      - name: DNS
+        type: SettingsDNS
+        key: dns
+      - name: Routing
+        type: SettingsRouting
+        key: routing
+      - name: Postquantum
+        type: SettingsPostquantum
+        key: postquantum
+      - name: Syslog
+        type: SettingsSyslog
+        key: syslog
+
+      SettingsGeneral:
+      - name: Enable
+        type: string
+        key: enable
+      - name: WireguardPort
+        type: string
+        key: wireguardPort
+      - name: IPMapping
+        type: string
+        key: ipmapping
+
+      SettingsFirewall:
+      - name: AllowConfig
+        type: string
+        key: allowConfig
+      - name: BlockInboundConnection
+        type: string
+        key: blockInboundConnection
+
+      SettingsSSH:
+      - name: Enable
+        type: string
+        key: enable
+      - name: EnableRoot
+        type: string
+        key: enableRoot
+      - name: EnableSFTP
+        type: string
+        key: enableSFTP
+      - name: EnableLocalPortForwarding
+        type: string
+        key: enableLocalPortForwarding
+      - name: EnableRemotePortForwarding
+        type: string
+        key: enableRemotePortForwarding
+      - name: EnableAuth
+        type: string
+        key: enableAuth
+
+      SettingsDNS:
+      - name: Enable
+        type: string
+        key: enable
+
+      SettingsRouting:
+      - name: AccessLan
+        type: string
+        key: accessLan
+      - name: AcceptClientRoutes
+        type: string
+        key: acceptClientRoutes
+      - name: AcceptServerRoutes
+        type: string
+        key: acceptServerRoutes
+
+      SettingsPostquantum:
+      - name: EnableRosenpass
+        type: string
+        key: enableRosenpass
+      - name: RosenpassPermissive
+        type: string
+        key: rosenpassPermissive
+
+      SettingsSyslog:
+      - name: LogLevel
+        type: SelectedMap
+        key: logLevel
+
+  - name: Authentication
+    filename: authentication
+    rpc_calls:
+      - name: Get
+        endpoint: /netbird/authentication/get
+        method: GET
+        result_type: AuthenticationWrapper
+      - name: Set
+        endpoint: /netbird/authentication/set
+        method: POST
+        params:
+          - name: authentication
+            optional: false
+            bodyParameter: false
+            customType: Authentication
+        result_type: api.ActionResult
+    customTypes:
+      AuthenticationWrapper:
+      - name: Authentication
+        type: Authentication
+        key: authentication
+
+      Authentication:
+      - name: ManagementURL
+        type: string
+        key: managementUrl
+      # Write-only in OPNsense (UpdateOnlyTextField): get returns it empty.
+      # Sent only when set, so an unset key leaves the stored one alone.
+      - name: SetupKey
+        type: string
+        key: setupKey
+        omitEmpty: true
