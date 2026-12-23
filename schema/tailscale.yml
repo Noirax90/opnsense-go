@@ -106,3 +106,77 @@ rpc:
         type: string
         key: preAuthKey
         omitEmpty: true
+
+  # Read-only: tailscaled's `tailscale status --json`, passed through by the
+  # plugin. With the service stopped it is {"error": "..."} instead.
+  - name: Status
+    filename: status
+    rpc_calls:
+      - name: Get
+        endpoint: /tailscale/status/status
+        method: GET
+        result_type: Status
+    customTypes:
+      Status:
+      - name: Version
+        type: string
+        key: Version
+      - name: BackendState
+        type: string
+        key: BackendState
+      - name: TailscaleIPs
+        type: "[]string"
+        key: TailscaleIPs
+      - name: MagicDNSSuffix
+        type: string
+        key: MagicDNSSuffix
+      - name: CurrentTailnet
+        type: StatusTailnet
+        key: CurrentTailnet
+      - name: Self
+        type: StatusPeer
+        key: Self
+      # Keyed by node key; status_peers.go.
+      - name: Peer
+        type: StatusPeers
+        key: Peer
+      - name: Error
+        type: string
+        key: error
+
+      StatusTailnet:
+      - name: Name
+        type: string
+        key: Name
+      - name: MagicDNSSuffix
+        type: string
+        key: MagicDNSSuffix
+      - name: MagicDNSEnabled
+        type: bool
+        key: MagicDNSEnabled
+
+      StatusPeer:
+      - name: HostName
+        type: string
+        key: HostName
+      - name: DNSName
+        type: string
+        key: DNSName
+      - name: OS
+        type: string
+        key: OS
+      - name: TailscaleIPs
+        type: "[]string"
+        key: TailscaleIPs
+      - name: PrimaryRoutes
+        type: "[]string"
+        key: PrimaryRoutes
+      - name: Online
+        type: bool
+        key: Online
+      - name: ExitNode
+        type: bool
+        key: ExitNode
+      - name: ExitNodeOption
+        type: bool
+        key: ExitNodeOption

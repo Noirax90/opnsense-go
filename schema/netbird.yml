@@ -149,3 +149,95 @@ rpc:
         type: string
         key: setupKey
         omitEmpty: true
+
+  # Read-only: `netbird status --json`, passed through by the plugin. With
+  # the service stopped it is an empty array; status_empty.go.
+  - name: Status
+    filename: status
+    rpc_calls:
+      - name: Get
+        endpoint: /netbird/status/status
+        method: GET
+        result_type: Status
+    customTypes:
+      Status:
+      - name: DaemonVersion
+        type: string
+        key: daemonVersion
+      - name: DaemonStatus
+        type: string
+        key: daemonStatus
+      - name: Management
+        type: StatusServer
+        key: management
+      - name: Signal
+        type: StatusServer
+        key: signal
+      - name: Relays
+        type: StatusRelays
+        key: relays
+      - name: NetbirdIP
+        type: string
+        key: netbirdIp
+      - name: FQDN
+        type: string
+        key: fqdn
+      - name: WireguardPort
+        type: int
+        key: wireguardPort
+      - name: Networks
+        type: "[]string"
+        key: networks
+      - name: QuantumResistance
+        type: bool
+        key: quantumResistance
+      - name: LazyConnectionEnabled
+        type: bool
+        key: lazyConnectionEnabled
+      - name: Peers
+        type: StatusPeers
+        key: peers
+
+      StatusServer:
+      - name: URL
+        type: string
+        key: url
+      - name: Connected
+        type: bool
+        key: connected
+      - name: Error
+        type: string
+        key: error
+
+      StatusRelays:
+      - name: Total
+        type: int
+        key: total
+      - name: Available
+        type: int
+        key: available
+
+      StatusPeers:
+      - name: Total
+        type: int
+        key: total
+      - name: Connected
+        type: int
+        key: connected
+      - name: Details
+        type: "[]StatusPeer"
+        key: details
+
+      StatusPeer:
+      - name: FQDN
+        type: string
+        key: fqdn
+      - name: NetbirdIP
+        type: string
+        key: netbirdIp
+      - name: Status
+        type: string
+        key: status
+      - name: ConnectionType
+        type: string
+        key: connectionType
